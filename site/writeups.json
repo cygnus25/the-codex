@@ -1,5 +1,15 @@
 [
   {
+    "id": "web/thm-advent-of-cyber-day-19",
+    "path": "web/thm-advent-of-cyber-day-19.md",
+    "category": "web",
+    "categoryLabel": "Web",
+    "title": "Advent of Cyber (Day 19): Battle Plan (Scope, Attack Paths & Safe Proof)",
+    "summary": "Walked through an authorised security assessment against GRID-TRAIN-01 using the Operation Board. By pinning the signed brief (goal, scope, stop co...",
+    "meta": "penetration-testing, scoping, rules-of-engagement",
+    "date": "2026-12-20"
+  },
+  {
     "id": "soc-blue-team/thm-advent-of-cyber-day-18",
     "path": "soc-blue-team/thm-advent-of-cyber-day-18.md",
     "category": "soc",
