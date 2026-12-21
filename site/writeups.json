@@ -10,6 +10,16 @@
     "date": "2026-12-21"
   },
   {
+    "id": "soc-blue-team/amd-private-log-triage-benchmark",
+    "path": "soc-blue-team/amd-private-log-triage-benchmark.md",
+    "category": "soc",
+    "categoryLabel": "SOC",
+    "title": "Private Security Log Triage Benchmark (AMD MI300X)",
+    "summary": "Ran 3,840 offline evaluations across 6 open-weight LLMs (7B-72B) with log-embedded prompt-injection tests, MITRE ATT&CK grounding ablations, and strict JSON schema auditing.",
+    "meta": "Purple Team",
+    "date": "2026-12-21"
+  },
+  {
     "id": "web/thm-advent-of-cyber-day-19",
     "path": "web/thm-advent-of-cyber-day-19.md",
     "category": "web",
