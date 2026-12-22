@@ -20,6 +20,16 @@
     "date": "2026-12-22"
   },
   {
+    "id": "osint-ai/amd-rocm-image-video-bench",
+    "path": "osint-ai/amd-rocm-image-video-bench.md",
+    "category": "osint-ai",
+    "categoryLabel": "OSINT & AI",
+    "title": "Open-Source Image & Video Generation on AMD MI300X (ROCm 10.2)",
+    "summary": "Ran SDXL, Wan2.1-T2V-1.3B, LTX-Video, and CogVideoX-5b in native bfloat16 on 1x AMD Instinct MI300X (ROCm 10.2), hitting 2.02s/image on SDXL, 11.95s on Wan2.1, and isolating a protobuf 7.x SentencePiece bug that broke both T5-backed video models.",
+    "meta": "amd, rocm, mi300x",
+    "date": "2026-12-22"
+  },
+  {
     "id": "soc-blue-team/amd-soc-realdata-rocm",
     "path": "soc-blue-team/amd-soc-realdata-rocm.md",
     "category": "soc",
