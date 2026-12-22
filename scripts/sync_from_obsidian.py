@@ -360,9 +360,10 @@ def derive_meta(fm: dict[str, object]) -> str:
     return ", ".join(p for p in picks if p) or "Purple Team"
 
 
-def extract_frameworks(body: str) -> str:
+def extract_frameworks(body: str, fallback_meta: str = "") -> str:
     matches: list[str] = []
     patterns = [
+        r"\bCVE-\d{4}-\d{4,7}\b",
         r"\bOWASP\s+(?:LLM\s+Top\s+10|[A-Z]\d{2}(?:/[A-Z]\d{2})*)",
         r"\bCWE-\d+\b",
         r"\bT\d{4}(?:\.\d{3})?\b",
@@ -375,7 +376,11 @@ def extract_frameworks(body: str) -> str:
                 matches.append(hit)
             if len(matches) >= 4:
                 return " · ".join(matches)
-    return " · ".join(matches) if matches else "Purple Team Lab"
+    if matches:
+        return " · ".join(matches)
+    if fallback_meta and fallback_meta.lower() != "purple team":
+        return fallback_meta.replace(", ", " · ")
+    return "Purple Team Lab"
 
 
 def convert_foldable_callouts(text: str) -> str:
@@ -520,16 +525,49 @@ def clean_footer(text: str) -> str:
     return text.rstrip() + "\n"
 
 
+def readme_section_key(item: dict[str, str]) -> str:
+    item_id = item["id"].lower()
+    title = item["title"].lower()
+    platform = item["platform"].lower()
+    if (
+        "amd developer cloud" in platform
+        or item_id.startswith("soc-blue-team/amd-")
+        or item_id.startswith("osint-ai/amd-")
+        or "prompt-injection" in item_id
+        or "prompt injection" in title
+        or "concierge" in item_id
+        or "day-6" in item_id
+        or "day-11" in item_id
+        or "day-22" in item_id
+    ):
+        return "ai-benchmarks"
+    if item["category"] == "soc":
+        return "soc"
+    if (
+        "privesc" in item_id
+        or "privesc" in title
+        or "day-19" in item_id
+        or "day-20" in item_id
+        or "day-21" in item_id
+    ):
+        return "systems"
+    if item["category"] == "osint-ai":
+        return "osint"
+    return "web"
+
+
 def render_readme_index(entries: list[dict[str, str]]) -> str:
     sections = [
+        ("ai-benchmarks", "AI Security & AMD MI300X Benchmarks", "Frameworks / Focus"),
+        ("soc", "Blue Team, SOC & Incident Forensics", "Standards / References"),
+        ("systems", "Systems, Network & Privilege Escalation", "CVEs / Focus"),
         ("web", "Web Exploitation & Content Discovery", "Frameworks / CWEs"),
-        ("soc", "Blue Team & SOC Operations", "Standards / References"),
-        ("osint-ai", "OSINT & AI / LLM Security", "Frameworks / CWEs"),
+        ("osint", "OSINT & SOCMINT Investigations", "Frameworks / Focus"),
     ]
     blocks: list[str] = []
-    for cat_key, heading, ref_col in sections:
-        cat_items = [e for e in entries if e["category"] == cat_key]
-        if not cat_items:
+    for sec_key, heading, ref_col in sections:
+        sec_items = [e for e in entries if readme_section_key(e) == sec_key]
+        if not sec_items:
             continue
         lines = [
             f"### {heading}",
@@ -537,7 +575,7 @@ def render_readme_index(entries: list[dict[str, str]]) -> str:
             f"| Lab / Room | Platform | Key Techniques | {ref_col} | Write-Up |",
             "| :--- | :--- | :--- | :--- | :--- |",
         ]
-        for item in cat_items:
+        for item in sec_items:
             live_url = f"{BASE_LIVE_URL}/#{item['id']}"
             md_path = item["path"]
             lines.append(
@@ -598,7 +636,7 @@ def discover_labs(cyber_dir: Path) -> list[dict[str, object]]:
             summary = derive_summary(body, fm)
             meta = derive_meta(fm)
             techniques = summary
-            frameworks = extract_frameworks(body)
+            frameworks = extract_frameworks(body, fallback_meta=meta)
             date_str = str(fm.get("created") or fm.get("date") or dt.date.today().isoformat()).strip()
 
         platform = str(fm.get("platform", "TryHackMe")).strip() or "TryHackMe"
