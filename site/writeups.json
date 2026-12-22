@@ -10,6 +10,16 @@
     "date": "2026-12-22"
   },
   {
+    "id": "soc-blue-team/amd-lora-shortcut-leak-postmortem",
+    "path": "soc-blue-team/amd-lora-shortcut-leak-postmortem.md",
+    "category": "soc",
+    "categoryLabel": "SOC",
+    "title": "LoRA Fine-Tuning Postmortem on Real SOC Logs (Shortcut Leak vs. Unseen Captures)",
+    "summary": "Fine-tuning Qwen2.5-7B-Instruct in native bfloat16 on AMD MI300X hit 100.0% F1 and 100.0% MITRE exact in 84.7s because a Source header leaked the label. Removing it and splitting OTRF by zip dropped MITRE exact to 39.4% and exposed a Windows-vs-Linux format confounder.",
+    "meta": "amd, rocm, lora",
+    "date": "2026-12-22"
+  },
+  {
     "id": "soc-blue-team/amd-soc-realdata-rocm",
     "path": "soc-blue-team/amd-soc-realdata-rocm.md",
     "category": "soc",
