@@ -15,7 +15,7 @@
     "category": "soc",
     "categoryLabel": "SOC",
     "title": "Real-Data SOC Benchmarks (OTRF, EVTX, Loghub, SigmaHQ & SpamAssassin)",
-    "summary": "Zero-synthetic evaluation of unquantized Qwen2.5 (7B/32B/72B) via vLLM on AMD MI300X across 5 real public security datasets, exposing the gap between synthetic 99% F1 and messy real-world telemetry.",
+    "summary": "Zero-synthetic evaluation of unquantized Qwen2.5 (7B/32B/72B) via vLLM on AMD MI300X across 5 real public security datasets, exposing why synthetic 99% F1 dropped to 49.6% on messy real telemetry.",
     "meta": "amd, rocm, vllm",
     "date": "2026-12-22"
   },
@@ -45,7 +45,7 @@
     "category": "soc",
     "categoryLabel": "SOC",
     "title": "ROCm 10.2 + vLLM Benchmarks (JobSomnia, Sigma Rules & Phishing Triage)",
-    "summary": "Three unquantized (bfloat16) Qwen2.5 (7B/32B/72B) benchmarks run via vLLM 0.32.1 on 1x AMD Instinct MI300X (192 GB HBM3, ROCm 10.2) \u2014 covering batch job scoring, execution-verified Sigma YAML rule tuning, and offline phishing .eml hybrid triage.",
+    "summary": "Three unquantized (bfloat16) Qwen2.5 (7B/32B/72B) benchmarks run via vLLM 0.32.1 on 1x AMD Instinct MI300X (192 GB HBM3, ROCm 10.2), covering batch job scoring, execution-verified Sigma YAML rule tuning, and offline phishing .eml hybrid triage.",
     "meta": "amd, rocm, vllm",
     "date": "2026-12-21"
   },
