@@ -42,5 +42,10 @@ Follow-up to [AMD - Private Security Log Triage Benchmark (Prompt Injection & MI
 
 ---
 
-## Resume Bullet (Real-Data Upgrade)
-- Re-benchmarked self-hosted `Qwen2.5` (`7B`/`32B`/`72B`, unquantized `bf16` on AMD MI300X / ROCm 10.2) across **5 real public datasets** (`OTRF/Security-Datasets`, `EVTX-ATTACK-SAMPLES`, `LogPAI Loghub`, `SigmaHQ`, `SpamAssassin`), documenting the real-vs-synthetic F1 drop (`99.3% → 49.6%` on `32B` single-line logs), achieving **`97.4%` F1 / `0/80` ham FPs** on SpamAssassin with `72B`, and catching WFP Event ID `5156` schema-mapping errors via automated EVTX citation verification.
+## Key Takeaways
+
+1. **Clean synthetic scores hide real-world ambiguity.** Moving from synthetic logs (`99.3%` F1 / `0.5%` FPR) to untouched real telemetry (`49.6%` F1 / `15.8%` FPR on `32B [hardened]`) exposed how much ambiguous SSH lifecycle lines (`OpenSSH_2k.log`: `14–15/40` FPs) and noisy background events inside recorded attack traces erode single-line LLM classifiers — whereas `Apache_2k.log` stayed `0/40` across every run.
+2. **Schema mismatches break automation more often than model errors.** Both `SigmaHQ` rules scoring `0.0%` without `pySigma` field mappings and the EVTX verifier flagging real WFP Event ID `5156` values (`Application`/`SourceAddress`/`DestAddress`) as "hallucinations" point to the same lesson: structured field normalization must come *before* LLM scoring or automated grading.
+3. **Match the model to the artifact.** `Qwen2.5-72B` excelled at noisy email classification (`97.4%` F1, `0/80` ham FPs on real SpamAssassin) and held `0.0%` FPR across all 600 real Loghub logs in Sigma authoring, while `Qwen2.5-32B` finished `6/6` valid EVTX JSON reports without hitting the `max_tokens=1200` ceiling that truncated `72B`'s two longest captures.
+4. **Hardened MITRE lookup tables still pay off on real logs.** Supplying current parent IDs lifted exact MITRE matching on every model (`7B: 0.0% → 31.9%`, `32B: 29.2% → 37.5%`, `72B: 41.7% → 45.8%`) and eliminated `72B`'s deprecated `T1086` citation (`1 → 0`), even though hardened rubrics increased false positives on ambiguous SSH lines.
+5. **Production takeaway:** Keep deterministic parsers and field-mapped SIEM rules as the primary detection layer; use self-hosted LLMs offline for drafting rules, summarizing structured incident records, and flagging ambiguous edge cases for human analysts — never as unattended single-line autopilot.
