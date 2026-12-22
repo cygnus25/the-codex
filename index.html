@@ -13,7 +13,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./site/styles.css?v=20261216" />
+  <link rel="stylesheet" href="./site/styles.css?v=20261223" />
 </head>
 <body>
   <a class="skip-link" href="#writeups">Skip to Write-Ups</a>
@@ -82,17 +82,19 @@
 
     <!-- Write-Up Ledger -->
     <section id="writeups" class="band" aria-labelledby="writeups-heading">
-      <div class="band-head">
+      <div class="band-head band-head-stacked">
         <div class="band-title-row">
           <h2 id="writeups-heading">Write-Ups</h2>
           <span id="result-count" class="result-count" aria-live="polite">—</span>
         </div>
         <div class="filter-bar">
           <div class="filter-group" role="group" aria-label="Filter write-ups by category">
-            <button type="button" class="filter-btn" data-filter="all" aria-pressed="true">All</button>
-            <button type="button" class="filter-btn" data-filter="web" aria-pressed="false">Web</button>
-            <button type="button" class="filter-btn" data-filter="soc" aria-pressed="false">SOC</button>
-            <button type="button" class="filter-btn" data-filter="osint-ai" aria-pressed="false">OSINT &amp; AI</button>
+            <button type="button" class="filter-btn" data-filter="all" aria-pressed="true">All <span class="filter-count" data-count-for="all"></span></button>
+            <button type="button" class="filter-btn" data-filter="ai-benchmarks" aria-pressed="false">AI &amp; Benchmarks <span class="filter-count" data-count-for="ai-benchmarks"></span></button>
+            <button type="button" class="filter-btn" data-filter="soc" aria-pressed="false">SOC <span class="filter-count" data-count-for="soc"></span></button>
+            <button type="button" class="filter-btn" data-filter="systems" aria-pressed="false">Systems <span class="filter-count" data-count-for="systems"></span></button>
+            <button type="button" class="filter-btn" data-filter="web" aria-pressed="false">Web <span class="filter-count" data-count-for="web"></span></button>
+            <button type="button" class="filter-btn" data-filter="osint" aria-pressed="false">OSINT <span class="filter-count" data-count-for="osint"></span></button>
           </div>
           <label class="sr-only" for="writeup-search">Search write-ups</label>
           <input
@@ -100,7 +102,7 @@
             name="q"
             class="search-field"
             type="search"
-            placeholder="Filter by tool, CWE, or room…"
+            placeholder="Filter by tool, CVE, CWE, or room…"
             autocomplete="off"
             spellcheck="false"
           />
@@ -144,6 +146,6 @@
 
   <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js" defer></script>
-  <script type="module" src="./site/app.js?v=20261216"></script>
+  <script type="module" src="./site/app.js?v=20261223"></script>
 </body>
 </html>

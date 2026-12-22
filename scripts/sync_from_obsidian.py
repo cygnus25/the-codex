@@ -525,6 +525,15 @@ def clean_footer(text: str) -> str:
     return text.rstrip() + "\n"
 
 
+SECTION_LABELS = {
+    "ai-benchmarks": "AI & Bench",
+    "soc": "SOC",
+    "systems": "Systems",
+    "web": "Web",
+    "osint": "OSINT",
+}
+
+
 def readme_section_key(item: dict[str, str]) -> str:
     item_id = item["id"].lower()
     title = item["title"].lower()
@@ -708,6 +717,8 @@ def sync(vault_root: Path) -> None:
             "path": item["path"],
             "category": item["category"],
             "categoryLabel": item["categoryLabel"],
+            "section": (sec_key := readme_section_key(item)),  # type: ignore[arg-type]
+            "sectionLabel": SECTION_LABELS[sec_key],
             "title": item["title"],
             "summary": item["summary"],
             "meta": item["meta"],

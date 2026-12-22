@@ -4,20 +4,79 @@ let WRITEUPS = [];
 
 const COMPANION_LABS = [
   {
-    name: "soc-alert-triage-workbench",
-    desc: "Structured L1 alert investigation workflow, IOC enrichment checklist, and case prioritisation.",
+    name: "soc-realdata-rocm",
+    desc: "Zero-synthetic SOC benchmarks across OTRF, EVTX-ATTACK-SAMPLES, Loghub, SigmaHQ, and SpamAssassin on AMD MI300X (ROCm 10.2 + vLLM).",
+    url: "https://github.com/cygnus25/soc-realdata-rocm",
+    visibility: "Public",
+  },
+  {
+    name: "log-triage-lora-rocm",
+    desc: "Native bfloat16 LoRA fine-tuning pipeline for Qwen2.5-7B-Instruct on real Loghub + OTRF telemetry with leakage audit.",
+    url: "https://github.com/cygnus25/log-triage-lora-rocm",
+    visibility: "Public",
+  },
+  {
+    name: "private-log-triage",
+    desc: "3,840-call offline SOC log-triage benchmark testing prompt-injection bypasses and JSON schema reliability across 6 open-weight LLMs.",
+    url: "https://github.com/cygnus25/private-log-triage",
+    visibility: "Public",
+  },
+  {
+    name: "sigma-rlvr-rocm",
+    desc: "Verifiable-reward GRPO/RLVR post-training for Sigma detection rules on real Windows telemetry (MI300X / ROCm 10.2).",
+    url: "https://github.com/cygnus25/sigma-rlvr-rocm",
+    visibility: "Public",
+  },
+  {
+    name: "sigma-rocm-bench",
+    desc: "Execution-verified Sigma YAML detection rule generator and false-positive tuning benchmark on AMD MI300X.",
+    url: "https://github.com/cygnus25/sigma-rocm-bench",
+    visibility: "Public",
+  },
+  {
+    name: "phish-triage-rocm",
+    desc: "Offline Tier-1 SOC phishing .eml header analyzer and hybrid LLM triage benchmark on AMD MI300X.",
+    url: "https://github.com/cygnus25/phish-triage-rocm",
+    visibility: "Public",
+  },
+  {
+    name: "sigma-copilot-local",
+    desc: "Offline Sigma detection engineering CLI copilot powered by local Ollama Q4_K_M GGUF and pySigma verification.",
+    url: "https://github.com/cygnus25/sigma-copilot-local",
+    visibility: "Public",
+  },
+  {
+    name: "soc-detection-casework-lab",
+    desc: "5 Sigma v2 rules compiled to Sentinel KQL, Splunk SPL & Lucene across 213 real Windows EVTX records with NIST SP 800-61 case reports.",
+    url: "https://github.com/cygnus25/soc-detection-casework-lab",
+    visibility: "Public",
   },
   {
     name: "phishing-analysis-workbench",
-    desc: "Email header authentication checks (SPF, DKIM, DMARC), IOC extraction, and attachment triage.",
+    desc: "Offline Python stdlib .eml triage workbench for SPF/DKIM/DMARC auth checks, defanged URLs, attachment SHA-256, and 170 checks.",
+    url: "https://github.com/cygnus25/phishing-analysis-workbench",
+    visibility: "Public",
   },
   {
-    name: "ad-attack-path-lab",
-    desc: "Active Directory account lifecycle operations, permission auditing, and Windows AD security fundamentals.",
+    name: "helpdesk-diagnostics-toolkit",
+    desc: "Read-only Windows PowerShell endpoint diagnostics script and 5 Tier-1 ITIL/Service Desk SOP runbooks.",
+    url: "https://github.com/cygnus25/helpdesk-diagnostics-toolkit",
+    visibility: "Public",
+  },
+  {
+    name: "soc-alert-triage-workbench",
+    desc: "Structured L1 alert investigation workflow, IOC enrichment checklist, and case prioritisation.",
+    visibility: "Private",
   },
   {
     name: "noc-fault-triage-lab",
     desc: "Baseline network traffic monitoring, log inspection, and disciplined escalation hand-offs.",
+    visibility: "Private",
+  },
+  {
+    name: "active-directory-helpdesk-lab",
+    desc: "Offline Tier-1 AD/DNS/GPO planning and guarded PowerShell provisioning lab.",
+    visibility: "Private",
   },
 ];
 
@@ -32,8 +91,9 @@ function formatDate(iso) {
   return dateFmt.format(new Date(Date.UTC(y, m - 1, d)));
 }
 
+const VALID_FILTERS = ["all", "ai-benchmarks", "soc", "systems", "web", "osint", "osint-ai"];
 const params = new URLSearchParams(window.location.search);
-let activeCategory = ["all", "web", "soc", "osint-ai"].includes(params.get("category") || "")
+let activeCategory = VALID_FILTERS.includes(params.get("category") || "")
   ? params.get("category")
   : "all";
 let searchQuery = params.get("q") || "";
@@ -225,6 +285,20 @@ function initToggles() {
   });
 }
 
+function matchesFilter(item, filterKey) {
+  if (filterKey === "all") return true;
+  if (filterKey === "osint-ai") return item.category === "osint-ai";
+  return (item.section || item.category) === filterKey;
+}
+
+function updateFilterCounts() {
+  document.querySelectorAll("[data-count-for]").forEach((el) => {
+    const key = el.getAttribute("data-count-for") || "all";
+    const count = WRITEUPS.filter((item) => matchesFilter(item, key)).length;
+    el.textContent = String(count);
+  });
+}
+
 function renderWriteups() {
   const listEl = document.getElementById("writeup-list");
   const countEl = document.getElementById("result-count");
@@ -232,9 +306,11 @@ function renderWriteups() {
 
   const q = searchQuery.trim().toLowerCase();
   const filtered = WRITEUPS.filter((item) => {
-    if (activeCategory !== "all" && item.category !== activeCategory) return false;
+    if (!matchesFilter(item, activeCategory)) return false;
     if (!q) return true;
-    return `${item.title} ${item.summary} ${item.meta} ${item.categoryLabel}`.toLowerCase().includes(q);
+    return `${item.title} ${item.summary} ${item.meta} ${item.categoryLabel} ${item.sectionLabel || ""}`
+      .toLowerCase()
+      .includes(q);
   });
 
   if (countEl) {
@@ -252,7 +328,7 @@ function renderWriteups() {
       <li class="ledger-row">
         <a class="ledger-link" href="#${item.id}" data-open-id="${item.id}">
           <span class="ledger-date">${formatDate(item.date)}</span>
-          <span class="ledger-cat">${item.categoryLabel}</span>
+          <span class="ledger-cat">${item.sectionLabel || item.categoryLabel}</span>
           <span class="ledger-main">
             <span class="ledger-title">${item.title}</span>
             <span class="ledger-desc">${item.summary}</span>
@@ -278,14 +354,24 @@ function renderWriteups() {
 function renderLabs() {
   const listEl = document.getElementById("labs-list");
   if (!listEl) return;
-  listEl.innerHTML = COMPANION_LABS.map(
-    (lab) => `
-      <li class="ledger-row ledger-static">
+  listEl.innerHTML = COMPANION_LABS.map((lab) => {
+    if (lab.url) {
+      return `
+      <li class="ledger-row">
+        <a class="ledger-link ledger-lab-link" href="${lab.url}" target="_blank" rel="noopener noreferrer">
+          <span class="ledger-title" translate="no">${lab.name}</span>
+          <span class="ledger-desc">${lab.desc}</span>
+          <span class="ledger-meta" translate="no">${lab.visibility || "Public"} &#8599;</span>
+        </a>
+      </li>`;
+    }
+    return `
+      <li class="ledger-row ledger-static ledger-lab-static">
         <span class="ledger-title" translate="no">${lab.name}</span>
         <span class="ledger-desc">${lab.desc}</span>
-      </li>
-    `
-  ).join("");
+        <span class="ledger-meta" translate="no">${lab.visibility || "Private"}</span>
+      </li>`;
+  }).join("");
 }
 
 function transformAlerts(html) {
@@ -423,6 +509,7 @@ async function loadWriteups() {
     if (factEl) {
       factEl.textContent = `${WRITEUPS.length} ${WRITEUPS.length === 1 ? "Note" : "Notes"}`;
     }
+    updateFilterCounts();
     renderWriteups();
 
     const initialHash = window.location.hash.replace(/^#/, "");
