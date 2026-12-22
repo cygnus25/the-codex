@@ -1,5 +1,15 @@
 [
   {
+    "id": "osint-ai/thm-advent-of-cyber-day-22",
+    "path": "osint-ai/thm-advent-of-cyber-day-22.md",
+    "category": "osint-ai",
+    "categoryLabel": "OSINT & AI",
+    "title": "Advent of Cyber Day 22: Booby-Trapped Invite (Indirect Prompt Injection)",
+    "summary": "Bypassing a scheduling agent's direct prompt-injection refusal by hiding an instruction inside a calendar event description, triggering automated location exfiltration to mcskidy@tbfc.com during summarization.",
+    "meta": "Indirect Prompt Injection, LLM Agents, OWASP LLM01",
+    "date": "2026-12-23"
+  },
+  {
     "id": "web/thm-advent-of-cyber-day-21",
     "path": "web/thm-advent-of-cyber-day-21.md",
     "category": "web",
