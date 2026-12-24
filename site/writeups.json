@@ -1,5 +1,17 @@
 [
   {
+    "id": "osint-ai/thm-the-building-blocks-of-ai",
+    "path": "osint-ai/thm-the-building-blocks-of-ai.md",
+    "category": "osint-ai",
+    "categoryLabel": "OSINT & AI",
+    "section": "osint",
+    "sectionLabel": "OSINT",
+    "title": "The Building Blocks of AI (AI, ML, Neural Networks & LLMs)",
+    "summary": "Walkthrough of TryHackMe's foundational AI Security room covering the AI-to-LLM hierarchy, four ML algorithm categories via agent mission briefings, manual neural network layer flow (NEURON-1), and transformer/RLHF mechanics.",
+    "meta": "AI Foundations, ML, Neural Networks, LLMs, Transformers",
+    "date": "2026-12-25"
+  },
+  {
     "id": "soc-blue-team/thm-advent-of-cyber-day-23",
     "path": "soc-blue-team/thm-advent-of-cyber-day-23.md",
     "category": "soc",
@@ -21,6 +33,30 @@
     "title": "Indirect Prompt Injection Harness on MI300X (Qwen2.5 7B & 32B)",
     "summary": "Tested 30 indirect prompt-injection payloads + 6 benign controls against unquantized Qwen2.5 (7B & 32B) via vLLM on AMD MI300X. Prompt hardening cut 32B bypasses to 2/30 (still leaking Day 22's payload) but barely moved 7B (90.0% to 83.3%); architectural gating hit 0/30 exfiltration with 0/6 benign FPR.",
     "meta": "LLM01 \u00b7 LLM06 \u00b7 ROCm 10.2 \u00b7 vLLM",
+    "date": "2026-12-24"
+  },
+  {
+    "id": "soc-blue-team/amd-lora-windows-shortcut-v3",
+    "path": "soc-blue-team/amd-lora-windows-shortcut-v3.md",
+    "category": "soc",
+    "categoryLabel": "SOC",
+    "section": "ai-benchmarks",
+    "sectionLabel": "AI & Bench",
+    "title": "Proving the Windows-vs-Linux Shortcut in SOC LoRA (v3 and v3.1)",
+    "summary": "Re-testing our audited v2 LoRA on real benign Windows 2022 AD Sysmon logs produced 350/350 false positives (100.0% FPR). Adding host-OS-disjoint Win10 benign telemetry, scrubbing hostnames, and matching EventIDs strictly across all splits reached 89.6% F1 at 2.04% FPR on unseen Windows captures.",
+    "meta": "amd, rocm, lora",
+    "date": "2026-12-24"
+  },
+  {
+    "id": "soc-blue-team/amd-sigma-rlvr-grpo-postmortem",
+    "path": "soc-blue-team/amd-sigma-rlvr-grpo-postmortem.md",
+    "category": "soc",
+    "categoryLabel": "SOC",
+    "section": "ai-benchmarks",
+    "sectionLabel": "AI & Bench",
+    "title": "Verifiable-Reward GRPO for Sigma Rules (pySigma, Cold-Start Collapse, and Reward Hacking)",
+    "summary": "Training Qwen2.5-3B/7B and Foundation-Sec-8B with GRPO against a deterministic pySigma + SQLite verifier on real Windows telemetry beat unquantized Qwen2.5-72B on strict schema compliance (96.4% vs. 71.4%) for under $0.40, while exposing a UUIDv4 cold-start collapse on 3B and two reward hacks mid-training.",
+    "meta": "amd, rocm, grpo",
     "date": "2026-12-24"
   },
   {
