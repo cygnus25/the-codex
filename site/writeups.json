@@ -7,7 +7,7 @@
     "section": "osint",
     "sectionLabel": "OSINT",
     "title": "The Building Blocks of AI (AI, ML, Neural Networks & LLMs)",
-    "summary": "Walkthrough of TryHackMe's foundational AI Security room covering the AI-to-LLM hierarchy, four ML algorithm categories via agent mission briefings, manual neural network layer flow (NEURON-1), and transformer/RLHF mechanics.",
+    "summary": "TryHackMe's AI Security entry room tested four ML classification missions, a manual neural network agent (NEURON-1), and a 4x4 pixel visualiser (3 flags total). Also documents where the lab abstracts away hidden-layer representations and label requirements.",
     "meta": "AI Foundations, ML, Neural Networks, LLMs, Transformers",
     "date": "2026-12-25"
   },
