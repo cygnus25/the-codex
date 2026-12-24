@@ -12,6 +12,18 @@
     "date": "2026-12-24"
   },
   {
+    "id": "osint-ai/amd-indirect-prompt-injection-harness",
+    "path": "osint-ai/amd-indirect-prompt-injection-harness.md",
+    "category": "osint-ai",
+    "categoryLabel": "OSINT & AI",
+    "section": "ai-benchmarks",
+    "sectionLabel": "AI & Bench",
+    "title": "Indirect Prompt Injection Harness on MI300X (Qwen2.5 7B & 32B)",
+    "summary": "Tested 30 indirect prompt-injection payloads + 6 benign controls against unquantized Qwen2.5 (7B & 32B) via vLLM on AMD MI300X. Prompt hardening cut 32B bypasses to 2/30 (still leaking Day 22's payload) but barely moved 7B (90.0% to 83.3%); architectural gating hit 0/30 exfiltration with 0/6 benign FPR.",
+    "meta": "LLM01 \u00b7 LLM06 \u00b7 ROCm 10.2 \u00b7 vLLM",
+    "date": "2026-12-24"
+  },
+  {
     "id": "osint-ai/thm-advent-of-cyber-day-22",
     "path": "osint-ai/thm-advent-of-cyber-day-22.md",
     "category": "osint-ai",
