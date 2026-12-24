@@ -1,5 +1,17 @@
 [
   {
+    "id": "soc-blue-team/thm-advent-of-cyber-day-23",
+    "path": "soc-blue-team/thm-advent-of-cyber-day-23.md",
+    "category": "soc",
+    "categoryLabel": "SOC",
+    "section": "soc",
+    "sectionLabel": "SOC",
+    "title": "Advent of Cyber Day 23: IAM Home Alone (AWS Role Chaining)",
+    "summary": "Chaining sts:AssumeRole from a temporary IAM user through PowerPlantAuditRole into S3, retrieving a plaintext password and second role name, then assuming PowerPlantOpsRole to invoke the PowerPlantUnlock Lambda function.",
+    "meta": "AWS IAM, STS AssumeRole, S3, Lambda",
+    "date": "2026-12-24"
+  },
+  {
     "id": "osint-ai/thm-advent-of-cyber-day-22",
     "path": "osint-ai/thm-advent-of-cyber-day-22.md",
     "category": "osint-ai",
