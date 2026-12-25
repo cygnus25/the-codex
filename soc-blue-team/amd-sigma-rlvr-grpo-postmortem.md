@@ -72,3 +72,15 @@ Scaling SFT from `n=3` pairs to `120` real `pySigma`+SQLite-valid `SigmaHQ` rule
 | `grpo_v2_strict_foundation_sec_8b` | OOD (`12`) | 75.0% | 75.0% | 6.6% | 8.0% | `4 / 0` | 0.00% | 16.7% | `-0.095` | `$0.592` |
 
 `grpo_v2_strict_foundation_sec_8b` beat `Qwen2.5-72B` on ID F1 (`11.2%` macro / `14.8%` micro vs. `5.7%` / `10.8%`) and eliminated v1's OOD false positives (`54 -> 0` FPs, `3.96% -> 0.00%` FPR). `sft120_qwen25_7b` achieved the highest OOD EVTX F1 overall (`13.9%` macro / `15.4%` micro, `8/0` TP/FP).
+
+## v3 Follow-Up: Noise-Cleaned OTRF Eval and SQLite Gap Root Cause (2026-12-25)
+
+Filtering routine OS background processes (`vssvc.exe`, `Explorer.EXE`, `svchost.exe`, `SearchIndexer.exe`, `RuntimeBroker.exe`, `dllhost.exe`, unless paired with suspicious command lines) reduced the ID split from `28` to `24` tasks (`12` OOD tasks):
+
+| Variant | Split | `pySigma` | SQLite | Macro F1 | Micro F1 | TP / FP | FPR | Hack Flagged |
+| :--- | :--- | ---: | ---: | ---: | ---: | :--- | ---: | ---: |
+| `SigmaHQ/sigma` (best match) | Clean ID (`24`) | 100.0% | 100.0% | 4.86% | n/a | `2/24` hit | 0.00% | n/a |
+| `v3_clean_sft120_qwen7b` | Clean ID (`24`) | 75.0% | 75.0% | 12.1% | 8.5% | `7 / 0` | 0.00% | 4.2% |
+| `v3_clean_sft120_fsec8b` | Clean OOD (`12`) | 75.0% | 75.0% | 9.5% | 10.1% | `5 / 0` | 0.00% | 16.7% |
+
+Removing background processes moved `SigmaHQ` ID macro F1 only from `4.6%` to `4.86%`, showing that low F1 is not purely recording noise. Separately, local inspection of v1 `grpo_qwen25_7b`'s generated rules confirmed why `pySigma` validity (`96.4%`) exceeded SQLite compilation (`53.6%`): dotted conditions such as `condition: selection.CommandLine` pass `SigmaRule.from_dict()` lazily but fail `pysigma-backend-sqlite` with `SigmaConditionError: Expected end of text, found '.'`.

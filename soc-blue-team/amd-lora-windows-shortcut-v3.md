@@ -61,3 +61,15 @@ In v3, `23/177` `otrf_test` rows came from EventIDs (`4688`, `4104`, `5145`, `51
 - **Registry events (`EID 12/13`) did not generalize as cleanly:** `96.1%` / `95.7%` ID F1 fell to `33.3%` / `30.8%` OOD F1, showing the LoRA still latched onto `OTRF`-specific registry patterns.
 - **MITRE exact match remains low on unseen Windows attacks:** `24.4%` ID and `8.6%` OOD (`35.4%` combined including `100.0%` on SSH `T1110`).
 - **Lab data caveat:** All Windows corpora (`OTRF`, `evtx-baseline`, `EVTX-ATTACK-SAMPLES`) come from controlled lab hosts, not live corporate SIEM traffic.
+
+## v3.2 Follow-Up: Multi-Dataset Training Closed Part of the OOD Gap (2026-12-25)
+
+Adding a disjoint 50% `.evtx` file split of `EVTX-ATTACK-SAMPLES` alongside `OTRF` (`1,071` training rows, `134.6s` / `$0.0744`, `train_loss = 0.0672`) tested whether source diversity fixed the `EID 12/13` registry drop on the same shared EventIDs `{1, 10, 11, 12, 13, 4688}`:
+
+| Test Slice | `n` | Acc | F1 | Precision | Recall | FPR | MITRE Exact | TP / FP / FN / TN |
+| :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | :--- |
+| `windows_otrf_eval` | 704 | 92.8% | 85.6% | 79.6% | 92.7% | 7.22% | 34.8% | `152 / 39 / 12 / 501` |
+| `windows_evtx_holdout` | 638 | 89.5% | 68.2% | 63.7% | 73.5% | 7.59% | 46.9% | `72 / 41 / 26 / 499` |
+| `linux_ssh` | 136 | 100.0% | 100.0% | 100.0% | 100.0% | 0.00% | 100.0% | `28 / 0 / 0 / 108` |
+
+Compared to v3.1, `EVTX` holdout F1 rose from `54.5%` to `68.2%` (`+13.7` pp, recall `41.9% -> 73.5%`, MITRE exact `8.6% -> 46.9%`). `EID 1` holdout jumped `59.2% -> 87.5%` and `EID 11` jumped `46.2% -> 68.6%`. The trade-off was higher false positives on clean Win2022 AD logs (`2.04% -> 7.59%` FPR, concentrated in `EID 12/13` at `11.1%` to `17.8%` FPR), and `EID 12` holdout still scored `0.0%` F1 (`0/5` TP).
