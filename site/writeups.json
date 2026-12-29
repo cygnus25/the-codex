@@ -1,5 +1,17 @@
 [
   {
+    "id": "soc-blue-team/thm-ai-forensics",
+    "path": "soc-blue-team/thm-ai-forensics.md",
+    "category": "soc",
+    "categoryLabel": "SOC",
+    "section": "soc",
+    "sectionLabel": "SOC",
+    "title": "AI Forensics (Scikit-Learn Log & File Anomaly Triage)",
+    "summary": "Investigated a simulated corporate espionage breach at RobbCo by pairing scikit-learn log classification and file anomaly detection with manual artefact validation to trace phishing initial access, SSH key escalation, disguised persistence, and Base64-staged source code theft.",
+    "meta": "DFIR, Scikit-Learn, Auth Log Forensics, Anomaly Detection",
+    "date": "2026-12-29"
+  },
+  {
     "id": "osint-ai/thm-the-building-blocks-of-ai",
     "path": "osint-ai/thm-the-building-blocks-of-ai.md",
     "category": "osint-ai",
